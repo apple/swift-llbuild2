@@ -102,10 +102,15 @@ public protocol FXNodeID: FXWrappedDataID {
 }
 
 public protocol FXTreeID: FXNodeID {
+    var materializedName: String? { get }
 }
 
 public protocol FXFileID: FXNodeID {
 }
 
 public protocol FXExecutableFileID: FXNodeID {
+}
+
+extension FXTreeID {
+    public var materializedName: String? { nil }
 }
